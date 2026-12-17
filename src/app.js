@@ -220,7 +220,7 @@ function applyBeat(r, animateChapter = true) {
   if (animateChapter && dom.chapter.animate && !reduced.matches) {
     dom.chapter.animate(
       [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 360, easing: 'cubic-bezier(.22,.61,.36,1)' }
+      { duration: 320, easing: 'cubic-bezier(.22,.61,.36,1)' }
     );
   }
 }

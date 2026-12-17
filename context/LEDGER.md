@@ -58,3 +58,15 @@ Rejected: a `@media (max-width: 640px)` stylesheet overriding every font size an
 Because: the Studio Guide P04 rule forbids a second mobile layout that drifts by P06, and verified CDP captures at `320`, `375`, `768`, `1440`, and `2560 px` confirm `scrollWidth <= innerWidth` and an intact sun path at `375 px` without any font-size media query.
 
 Undo cost: medium after P06 captures.
+
+---
+
+## 2026-12-17  zero number tweening and reduced-motion as a full second consumer
+
+Chosen: render every claim number (`18.4 m`, `24.0 m`, `10.3 m`, etc.) in one frame (`0 ms`, `transition: none`), keep chapter heading motion at `320 ms` (`<= 600 ms`), and serve the full six-beat story + counter-argument + claims table via `#story-text` whenever `prefers-reduced-motion: reduce` is enabled.
+
+Rejected: a counting-up number animation from `0.0` to `18.4 m` (which looks smooth in demos) and a frozen-stage reduced-motion fallback stating "animations disabled". A mid-tween counter prints false intermediate figures (`11.2 m` for several frames), and a frozen stage hides the argument from readers who need reduced motion.
+
+Because: every printed figure must be true on every frame (`docs/evidence/P05_motion.md`), and CDP verification under `prefers-reduced-motion: reduce` confirms `#story-text` renders the identical argument, numbers, counter-argument, and sources.
+
+Undo cost: none (removes decorative animation code).

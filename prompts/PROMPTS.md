@@ -51,3 +51,13 @@ Asked for: single fluid 5-size type scale (3 local faces, 2 weights, 1 accent `#
 Result:   computed WCAG ratios (`#F2EDE4` 16.95:1, `#B5AEA2` 8.98:1, `#938C80` 5.93:1, `#63C594` 9.36:1 on `#0C0A08`); verified via headless Chrome CDP at all 5 widths with `overflow: false` (`scrollWidth <= innerWidth`) and confirmed that at `375 px` both facades (`5.5 m` side depth) and the full `b2` sun-path semicircle + `71 deg` marker survive intact; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
 Changed:  eliminated starter's `@media (max-width: 640px)` font-size fork and low-contrast `#6E6A63` faint token; capped editorial container at `84 rem` for `2560 px`; aligned chapter rail cleanly outside the `84 rem` frame
 Time:     22 min
+
+## 2026-12-17  P05 motion
+
+Prompt:   prompts/P05_motion.md
+Door:     CLI (Terminal)
+Driver:   Sudenur Yılmaz (reviewed by Zehra Bahar Çiçek)
+Asked for: 9-row motion table (including 3 "nothing moves" rows) in `docs/evidence/P05_motion.md`, <= 600 ms transition budget, 0 ms instant claim arrival (no tweening), and verified `prefers-reduced-motion: reduce` text route
+Result:   wrote `docs/evidence/P05_motion.md`; set `.counter` transition to `none` and chapter transition to `320 ms`; verified `prefers-reduced-motion: reduce` in headless Chrome CDP (`textHidden: false`, full 6 beats + counter-argument + 6 claims + sources rendered cleanly); `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
+Changed:  removed `220 ms` opacity transition from `.counter` so `18.4 m` and other claims can never be caught mid-fade in a capture; trimmed chapter heading animation from `360 ms` to `320 ms`
+Time:     15 min

@@ -11,7 +11,7 @@
 - [x] **P02 stage** — one pinned stage, one scroll driver, six true-scale section/sun/shadow scenes (2026-12-17)
 - [x] **P03 data** — every numeral bound to a claim through `formatClaim()`; audit empty and tested by breaking (2026-12-17)
 - [x] **P04 type** — single fluid type scale (320–2560 px), measure 55–75 ch, one accent colour, 0.58 rem mono date/hour inside frame (2026-12-17)
-- [ ] **P05 motion** — motion table, 600 ms budget, zero number tweening, `prefers-reduced-motion` `#story-text` route
+- [x] **P05 motion** — motion table, 600 ms budget, zero number tweening, `prefers-reduced-motion` `#story-text` route (2026-12-17)
 - [ ] **P06 craft** — composition, rhythm, 375 px & 1440 px, six required captures in `docs/screenshots/`
 - [ ] **P07 claim check** — three independent hand calculations (Bahar, Sude, Wanqing) + reverse check in `docs/HANDCHECK.md`
 - [ ] **P08 performance** — first load under 6 MB, 4x CPU throttle, no long task over 100 ms, frame < 16 ms
@@ -28,7 +28,7 @@
 | P02 | deterministic 6-beat section/sun/shadow stage; changing hour moves shadow only | PASS (2026-12-17) |
 | P03 | claims audit empty + fails cleanly when broken + boundary test | PASS (2026-12-17) |
 | P04 | legible at 320, 375, 768, 1440, 2560 px without a second layout | PASS (2026-12-17) |
-| P05 | `prefers-reduced-motion` renders full argument; no number tweens | NOT_RUN |
+| P05 | `prefers-reduced-motion` renders full argument; no number tweens | PASS (2026-12-17) |
 | P06 | 6 captures exist in `docs/screenshots/` and hold at 1440 & 375 px | NOT_RUN |
 | P07 | `docs/HANDCHECK.md` matches `story.json` (forward + reverse check) | NOT_RUN |
 | P08 | first load < 6 MB, no long task > 100 ms (`docs/evidence/P08_performance.md`) | NOT_RUN |
@@ -38,7 +38,7 @@
 
 ## Next action
 
-`P05`: author the complete motion table in `docs/evidence/P05_motion.md` before tuning transitions, enforce `<= 600 ms` duration and zero claim-number tweening, and verify `prefers-reduced-motion: reduce` delivers the entire argument and claims via `#story-text`.
+`P06`: capture all six required screenshots (`01_open.png` through `06_mobile.png`) into `docs/screenshots/`, inspect them side by side as a sequence, refine visual rhythm and composition if any frame feels crowded, and verify both 1440 px and 375 px hold cleanly offline.
 
 ## Risks, in the order they will bite
 

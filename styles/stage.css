@@ -168,7 +168,7 @@ body {
   color: var(--ink);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  transition: opacity 220ms var(--ease);
+  transition: none;
 }
 
 .counter-unit {
