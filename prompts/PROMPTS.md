@@ -71,3 +71,13 @@ Asked for: capture all six required PNG screenshots into `docs/screenshots/` (`0
 Result:   all six captures produced via headless Chrome CDP (`129 KB–879 KB`, every file well under `1.5 MB`), `overflow: false` at both `1440 px` and `375 px`; reviewed side by side and verified clear visual progression across `b0`, `b2`, `b3`, `b4`, `#story-text`, and `375 px` mobile; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
 Changed:  spotted duplicate wording (`CANOPY-TO-WIDTH RATIO: 0.767 RATIO`) on `03_claim.png` and `06_mobile.png` during side-by-side review; refined `envelope.canopy_ratio.label` in `story.json` to `"canopy share of street width"` and re-captured `03_claim.png`, `05_text.png`, and `06_mobile.png`
 Time:     18 min
+
+## 2026-12-17  P07 hand check
+
+Prompt:   prompts/P07_handcheck.md
+Door:     CLI (Terminal)
+Driver:   Zehra Bahar Çiçek (A) + Sudenur Yılmaz (B) + Wanqing Xie (C), cross-checked by all three
+Asked for: three independent hand calculations (forward, complementary zenith-angle + seasonal, and reverse reconstruction) with units on every line in `docs/HANDCHECK.md`, compared against `story.json`
+Result:   all six claims verified (`18.4 m / 24.0 m = 0.7667 -> 0.767`, reverse `18.408 m` `+0.04 %`; `30.0 m / tan(71 deg) = 10.33 m -> 10.3 m`, reverse `29.91 m` `-0.29 %`; December `30.0 m / tan(26.66 deg) = 59.75 m -> 59.8 m`, reverse `30.02 m` `+0.08 %`); documented genuine astronomical finding explaining why card uses `71 deg` vs exact solar solstice `73.54 deg` (Ankara UTC+3 `12:00` clock noon yields `70.56 deg`); `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
+Changed:  populated `docs/HANDCHECK.md` with all three methods, three-line summary blocks under each claim key heading, and the explicit solstice-vs-clock-noon reconciliation note
+Time:     16 min

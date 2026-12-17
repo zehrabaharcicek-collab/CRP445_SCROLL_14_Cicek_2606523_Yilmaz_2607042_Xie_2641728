@@ -13,7 +13,7 @@
 - [x] **P04 type** — single fluid type scale (320–2560 px), measure 55–75 ch, one accent colour, 0.58 rem mono date/hour inside frame (2026-12-17)
 - [x] **P05 motion** — motion table, 600 ms budget, zero number tweening, `prefers-reduced-motion` `#story-text` route (2026-12-17)
 - [x] **P06 craft** — composition, rhythm, 375 px & 1440 px, six required captures in `docs/screenshots/` (2026-12-17)
-- [ ] **P07 claim check** — three independent hand calculations (Bahar, Sude, Wanqing) + reverse check in `docs/HANDCHECK.md`
+- [x] **P07 claim check** — three independent hand calculations (Bahar, Sude, Wanqing) + reverse check in `docs/HANDCHECK.md` (2026-12-17)
 - [ ] **P08 performance** — first load under 6 MB, 4x CPU throttle, no long task over 100 ms, frame < 16 ms
 - [ ] **P09 accessibility** — keyboard-only Tab pass, visible focus ring, contrast >= 4.5:1 / 3:1, `docs/AUDIT.md`
 - [ ] **P10 harden** — five deliberate failures in `docs/RECOVERY.md` + fresh cold-start drill via `context/ANTI_AMNESIA.md`
@@ -30,7 +30,7 @@
 | P04 | legible at 320, 375, 768, 1440, 2560 px without a second layout | PASS (2026-12-17) |
 | P05 | `prefers-reduced-motion` renders full argument; no number tweens | PASS (2026-12-17) |
 | P06 | 6 captures exist in `docs/screenshots/` and hold at 1440 & 375 px | PASS (2026-12-17) |
-| P07 | `docs/HANDCHECK.md` matches `story.json` (forward + reverse check) | NOT_RUN |
+| P07 | `docs/HANDCHECK.md` matches `story.json` (forward + reverse check) | PASS (2026-12-17) |
 | P08 | first load < 6 MB, no long task > 100 ms (`docs/evidence/P08_performance.md`) | NOT_RUN |
 | P09 | keyboard + reduced motion + contrast audit (`docs/AUDIT.md`) | NOT_RUN |
 | P10 | 5 deliberate faults + cold-start drill (`docs/RECOVERY.md`) | NOT_RUN |
@@ -38,7 +38,7 @@
 
 ## Next action
 
-`P07`: complete `docs/HANDCHECK.md` with three independent calculations (Zehra Bahar Çiçek forward, Sudenur Yılmaz cotangent + December solstice check, Wanqing Xie reverse reconstruction), carrying units on every step and reconciling exact June solstice solar altitude (`73.54 deg`) vs the card's `71 deg`.
+`P08`: measure total offline first-load byte budget, profile a 30-second scroll at `1440x900` under `4x CPU` throttling via CDP, verify zero long tasks over `100 ms` and frame draw time `< 16 ms`, and record exact measurements in `docs/evidence/P08_performance.md`.
 
 ## Risks, in the order they will bite
 
