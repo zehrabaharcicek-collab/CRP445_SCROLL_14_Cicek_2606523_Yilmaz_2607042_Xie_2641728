@@ -17,7 +17,7 @@
 - [x] **P08 performance** — first load under 6 MB, 4x CPU throttle, no long task over 100 ms, frame < 16 ms (2026-12-17)
 - [x] **P09 accessibility** — keyboard-only Tab pass, visible focus ring, contrast >= 4.5:1 / 3:1, `docs/AUDIT.md` (2026-12-17)
 - [x] **P10 harden** — five deliberate failures in `docs/RECOVERY.md` + fresh cold-start drill via `context/ANTI_AMNESIA.md` (2026-12-17)
-- [ ] **P11 package** — clean clone 12/12 `probe.mjs`, frozen captures, 4-minute defence and live-edit rehearsal
+- [x] **P11 package** — clean clone 12/12 `probe.mjs`, frozen captures, 4-minute defence and live-edit rehearsal (2026-12-17)
 
 ## Gates
 
@@ -34,11 +34,11 @@
 | P08 | first load < 6 MB, no long task > 100 ms (`docs/evidence/P08_performance.md`) | PASS (2026-12-17) |
 | P09 | keyboard + reduced motion + contrast audit (`docs/AUDIT.md`) | PASS (2026-12-17) |
 | P10 | 5 deliberate faults + cold-start drill (`docs/RECOVERY.md`) | PASS (2026-12-17) |
-| P11 | clean clone `node tools/probe.mjs .` exit code 0 + live edit defended | NOT_RUN |
+| P11 | clean clone `node tools/probe.mjs .` exit code 0 + live edit defended | PASS (2026-12-17) |
 
 ## Next action
 
-`P11`: re-freeze all six `docs/screenshots/*.png` against final code, write `docs/DEFENCE.md` (4-minute no-notes script, all 6 live-edit walkthroughs, and jury question answers for Bahar, Sude, and Wanqing), update `docs/TEAM.md`, commit `P11: package`, and verify `12/12 PASS` on a fresh clean Git clone.
+All twelve phases (`P00`–`P11`) are complete and verified on a clean Git clone (`12/12 PASS`, exit code `0`). Ready for the four-minute demo (`docs/DEFENCE.md`) and handover.
 
 ## Risks, in the order they will bite
 

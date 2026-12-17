@@ -111,3 +111,13 @@ Asked for: execute all five deliberate failures on Case 14 (missing source, end=
 Result:   all 5 faults tested live against `http://localhost:5414/` and `node tools/vectors.mjs` and cleanly restored; fresh zero-context research subagent answered claim (`envelope.canopy_m = 18.4 m`), port (`5414`), and phase (`P10`) in one read of `context/ANTI_AMNESIA.md`; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
 Changed:  caught and fixed real bug in `src/app.js` `fail(err)` where showing empty `#story-text` (`z-index: 30`) obscured the error heading and diagnostic string on `.stage`
 Time:     18 min
+
+## 2026-12-17  P11 package
+
+Prompt:   prompts/P11_package.md
+Door:     CLI (Terminal)
+Driver:   Sudenur Yılmaz (reviewed by Zehra Bahar Çiçek, Wanqing Xie)
+Asked for: re-freeze all six screenshots against final code, write `docs/DEFENCE.md` (4-minute script + 6 live edits + jury Q&A), finalize `docs/TEAM.md` and `context/PLAN.md`, verify every file < 1.5 MB, commit `P11: package`, and verify `12/12 PASS` on a clean Git clone
+Result:   all six final screenshots frozen cleanly against post-P08/P09/P10 code; largest file in repo well under `1.5 MB`; `docs/DEFENCE.md` written for all three members; clean Git clone verified with `node tests/boundary.mjs` (PASS 10/10), `node tools/vectors.mjs` (`All vectors pass.`), and `node tools/probe.mjs .` (**12/12 PASS, exit code 0**)
+Changed:  re-captured all six PNGs after P08 removal of decorative `.grain` filter so captures match final code identically and file sizes dropped sharply
+Time:     15 min

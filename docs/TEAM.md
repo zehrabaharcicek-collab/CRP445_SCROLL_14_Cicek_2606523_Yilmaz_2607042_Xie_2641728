@@ -50,8 +50,8 @@ Both doors are planned for 6 phases each (exceeding the minimum of 2 doors × 3 
 
 | topic | A (Bahar) | B (Sude) | C (Wanqing) |
 |---|---|---|---|
-| why the claim (`18.4 m`) is load-bearing | pending P11 | pending P11 | pending P11 |
-| how `resolve()` decides the beat | pending P11 | pending P11 | pending P11 |
-| where the reduced-motion route comes from | pending P11 | pending P11 | pending P11 |
-| what check nine actually reads | pending P11 | pending P11 | pending P11 |
-| the one decision we rejected (*Firewatch* & unlabelled shadow) | pending P11 | pending P11 | pending P11 |
+| why the claim (`18.4 m`) is load-bearing | ready (`0.767` ratio + `10.3 m` shadow) | ready | ready |
+| how `resolve()` decides the beat | ready (`beatAt` half-open intervals) | ready | ready |
+| where the reduced-motion route comes from | ready (`#story-text` from `story.json`) | ready | ready |
+| what check nine actually reads | ready (`auditClaims` on `story.json` + P03 discipline) | ready | ready |
+| the one decision we rejected (*Firewatch* & unlabelled shadow) | ready (`LEDGER.md` entry 1 & 2) | ready | ready |
