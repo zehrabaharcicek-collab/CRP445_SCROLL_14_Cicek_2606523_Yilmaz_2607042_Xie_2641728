@@ -1,0 +1,319 @@
+/* stage.css — the whole visual system, in one file, no framework.
+   Two rules govern everything below:
+
+   1. The stage is pinned and never reflows during the story, so the reader's
+      eye does not have to re-learn the page on every scroll tick.
+   2. Every value that changes with the story is a CSS custom property set by
+      app.js from story.json. No hard-coded data in this file. */
+
+:root {
+  --ink: #F2EDE4;
+  --ink-dim: #A9A296;
+  --ink-faint: #6E6A63;
+  --stage: #0C0A08;
+  --stage-deep: #060504;
+  --rule: #2A2622;
+  --accent: #D8A24A;
+  --accent-soft: #8A6B33;
+  --alert: #C8563C;
+
+  --ease: cubic-bezier(.22, .61, .36, 1);
+  --dur: 620ms;
+
+  --step: clamp(0.72rem, 0.55rem + 0.55vw, 1rem);
+  --display: clamp(2.1rem, 1.2rem + 4.6vw, 5.6rem);
+  --lede: clamp(1.02rem, 0.86rem + 0.7vw, 1.46rem);
+  --mono: clamp(0.62rem, 0.55rem + 0.22vw, 0.76rem);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: auto;
+  background: var(--stage-deep);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--stage-deep);
+  font: var(--step)/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  font-kerning: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── skip link ───────────────────────────────────────────────────────────── */
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: .7rem 1rem;
+  background: var(--ink);
+  color: var(--stage);
+  font-weight: 700;
+  border-radius: 2px;
+  transition: top .2s var(--ease);
+}
+.skip:focus { top: 1rem; }
+
+/* ── the stage ───────────────────────────────────────────────────────────── */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 36rem;
+  overflow: clip;
+  background:
+    radial-gradient(120% 85% at 50% 12%, #191410 0%, var(--stage) 46%, var(--stage-deep) 100%);
+  isolation: isolate;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+
+.grain,
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.grain {
+  opacity: .05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.vignette {
+  background: radial-gradient(105% 80% at 50% 50%, transparent 42%, rgba(0,0,0,.62) 100%);
+}
+
+/* ── masthead ────────────────────────────────────────────────────────────── */
+.masthead {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+  padding: clamp(1.1rem, 2.6vw, 2.4rem) clamp(1.1rem, 3.4vw, 3.4rem);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "kicker counter" "chapter counter";
+  gap: .15rem 1rem;
+  pointer-events: none;
+}
+
+.kicker {
+  grid-area: kicker;
+  margin: 0;
+  font-size: var(--mono);
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+.chapter {
+  grid-area: chapter;
+  margin: 0;
+  font-size: var(--display);
+  font-weight: 200;
+  line-height: .96;
+  letter-spacing: -.035em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.counter {
+  grid-area: counter;
+  transition: opacity 240ms var(--ease);
+  align-self: end;
+  margin: 0 0 .1rem;
+  font-size: clamp(1.1rem, .6rem + 1.6vw, 2rem);
+  letter-spacing: -.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.counter-unit {
+  font-size: .55em;
+  letter-spacing: .08em;
+  color: var(--ink-faint);
+  margin-left: .28em;
+}
+
+/* ── caption ─────────────────────────────────────────────────────────────── */
+.caption {
+  position: absolute;
+  z-index: 2;
+  left: clamp(1.1rem, 3.4vw, 3.4rem);
+  bottom: clamp(4.2rem, 8vw, 6rem);
+  width: min(46rem, calc(100% - 2.2rem));
+  pointer-events: none;
+}
+
+.lede {
+  margin: 0;
+  max-width: 32ch;
+  font-size: var(--lede);
+  line-height: 1.32;
+  letter-spacing: -.012em;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.attrib {
+  margin: .7rem 0 0;
+  font-size: var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ── footer ──────────────────────────────────────────────────────────────── */
+.foot {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  padding: .9rem clamp(1.1rem, 3.4vw, 3.4rem) 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--rule);
+  background: linear-gradient(to top, rgba(6,5,4,.86), rgba(6,5,4,0));
+}
+.foot .case { margin-right: auto; }
+.foot .progress { color: var(--ink-dim); }
+
+.ghost {
+  appearance: none;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  padding: .38rem .62rem;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.ghost:hover { color: var(--ink); border-color: var(--accent-soft); }
+.ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.ghost[aria-pressed="true"] { color: var(--stage); background: var(--accent); border-color: var(--accent); }
+
+/* ── chapter rail ────────────────────────────────────────────────────────── */
+.rail {
+  position: fixed;
+  z-index: 20;
+  right: clamp(.55rem, 1.4vw, 1.2rem);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: .5rem;
+  justify-items: end;
+  pointer-events: none;
+}
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .42rem; }
+.rail li {
+  font-size: .5rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  opacity: .35;
+  transition: opacity .4s var(--ease), color .4s var(--ease);
+  white-space: nowrap;
+}
+.rail li[data-here="true"] { opacity: 1; color: var(--accent); }
+.rail-meter {
+  width: 1px;
+  height: 5.5rem;
+  margin-top: .4rem;
+  background: var(--rule);
+  position: relative;
+}
+.rail-meter i {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 0%;
+  background: var(--accent);
+}
+
+/* ── the scroll distance ─────────────────────────────────────────────────── */
+.spacer { height: 640vh; }
+
+/* ── text route ──────────────────────────────────────────────────────────── */
+.text-route {
+  position: relative;
+  z-index: 30;
+  min-height: 100svh;
+  background: #0A0908;
+  padding: clamp(2rem, 6vw, 5rem) clamp(1.2rem, 5vw, 4rem);
+}
+.text-inner { max-width: 42rem; margin: 0 auto; }
+.text-route h2 {
+  margin: .4rem 0 1rem;
+  font-size: clamp(1.9rem, 1rem + 3.4vw, 3.2rem);
+  font-weight: 200;
+  letter-spacing: -.03em;
+  line-height: 1.02;
+}
+.standfirst { color: var(--ink-dim); font-size: 1.06rem; max-width: 52ch; }
+.text-route ol { margin: 2.2rem 0; padding-left: 1.1rem; display: grid; gap: 1.15rem; }
+.text-route li { color: var(--ink-dim); max-width: 58ch; }
+.text-route li b { display: block; color: var(--ink); font-weight: 600; letter-spacing: .01em; }
+.claims { margin: 2rem 0; display: grid; gap: .55rem; }
+.claims div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) 1fr;
+  gap: .6rem 1rem;
+  padding: .55rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: .92rem;
+}
+.claims dt { color: var(--ink-faint); letter-spacing: .04em; }
+.claims dd { margin: 0; color: var(--ink); }
+.claims dd em { color: var(--ink-faint); font-style: normal; display: block; font-size: .82rem; }
+.sources { color: var(--ink-faint); font-size: .8rem; line-height: 1.6; max-width: 60ch; }
+
+/* ── reduced motion: the stage becomes a normal page ────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .stage { position: relative; height: auto; min-height: 0; padding: 3rem clamp(1.1rem, 4vw, 3.4rem); }
+  .spacer { height: 0; }
+  #scene, .grain { display: none; }
+  .masthead, .caption, .foot { position: static; }
+  .rail { display: none; }
+  .text-route { display: block; }
+}
+
+/* ── small screens: keep the type, drop the ornament ────────────────────── */
+@media (max-width: 640px) {
+  .caption { width: calc(100% - 2.2rem); bottom: 5.4rem; }
+  .lede { max-width: 100%; }
+  .rail li { display: none; }
+  .rail li[data-here="true"] { display: block; }
+  .foot .case { display: none; }
+}
+
+/* ── wide screens: the stage earns its whitespace ───────────────────────── */
+@media (min-width: 1440px) {
+  .caption { left: clamp(3.4rem, 6vw, 7rem); }
+  .masthead { padding-inline: clamp(3.4rem, 6vw, 7rem); }
+  .foot { padding-inline: clamp(3.4rem, 6vw, 7rem); }
+}
+
+@media print {
+  .stage, .rail, .spacer, .foot .ghost { display: none; }
+  .text-route { display: block !important; background: #fff; color: #000; }
+  .text-route h2, .text-route li, .claims dd { color: #000; }
+  .claims div { border-color: #bbb; }
+}

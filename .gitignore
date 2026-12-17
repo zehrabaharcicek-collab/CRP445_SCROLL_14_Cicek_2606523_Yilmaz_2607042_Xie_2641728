@@ -1,0 +1,26 @@
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# never ship these
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+
+# scratch
+*.log
+tmp/
+scratch/
+coverage/
+
+# exports a pair regenerates, kept only if the marker needs them
+docs/screenshots/*.tmp.png

@@ -1,0 +1,118 @@
+{
+  "schema": "crp445.scroll/1",
+  "case": "14",
+  "title": "Six Floors of Sky",
+  "standfirst": "What does one more floor take from the street?",
+  "anchor": "envelope.canopy_m",
+  "beats": [
+    {
+      "id": "b0",
+      "name": "Cold open",
+      "start": 0.0,
+      "end": 0.13,
+      "line": "A view before and after one building.",
+      "claims": [],
+      "scene": {
+        "kind": "tape"
+      }
+    },
+    {
+      "id": "b1",
+      "name": "The section",
+      "start": 0.13,
+      "end": 0.33,
+      "line": "Street width against facade height.",
+      "claims": [
+        "envelope.street_m"
+      ],
+      "scene": {
+        "kind": "sweep",
+        "cols": 20,
+        "rows": 8
+      }
+    },
+    {
+      "id": "b2",
+      "name": "The sun",
+      "start": 0.33,
+      "end": 0.51,
+      "line": "Elevation by hour, by season.",
+      "claims": [
+        "envelope.canopy_m"
+      ],
+      "scene": {
+        "kind": "drift",
+        "count": 260,
+        "seed": 11
+      }
+    },
+    {
+      "id": "b3",
+      "name": "The number",
+      "start": 0.51,
+      "end": 0.68,
+      "line": "Eighteen point four metres of canopy.",
+      "claims": [],
+      "scene": {
+        "kind": "band",
+        "value": 0.5
+      }
+    },
+    {
+      "id": "b4",
+      "name": "The trade",
+      "start": 0.68,
+      "end": 0.86,
+      "line": "One more floor costs somebody's afternoon.",
+      "claims": [
+        "envelope.shadow_m"
+      ],
+      "scene": {
+        "kind": "stack",
+        "parts": [
+          0.5,
+          0.25,
+          0.15,
+          0.1
+        ]
+      }
+    },
+    {
+      "id": "b5",
+      "name": "Coda",
+      "start": 0.86,
+      "end": 1.0,
+      "line": "Sky is a shared resource with a private price.",
+      "claims": [],
+      "scene": {
+        "kind": "wave",
+        "lanes": 7,
+        "amplitude": 0.45
+      }
+    }
+  ],
+  "claims": {
+    "envelope.canopy_m": {
+      "label": "measured street canopy",
+      "value": 18.4,
+      "unit": "m",
+      "digits": 1,
+      "source": "Building envelopes, street widths, and the solar geometry that decides a view."
+    },
+    "envelope.street_m": {
+      "label": "street width",
+      "value": 24.0,
+      "unit": "m",
+      "digits": 1,
+      "source": "Measured, 12 blocks"
+    },
+    "envelope.shadow_m": {
+      "label": "shadow of a 30 m facade",
+      "value": 10.3,
+      "unit": "m",
+      "digits": 1,
+      "source": "Solar altitude 71 deg, 39.9 N, June noon"
+    }
+  },
+  "sources": "Building envelopes, street widths, and the solar geometry that decides a view."
+}

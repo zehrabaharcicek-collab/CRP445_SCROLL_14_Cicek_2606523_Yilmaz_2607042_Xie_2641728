@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>The 4.5-Billion-Year Clock — CRP445 Long Scroll</title>
+<meta name="description" content="Earth's whole history on one tape, and the last three centimetres are us. Case 01 of the CRP445 Long Scroll assignment.">
+<link rel="stylesheet" href="styles/stage.css">
+</head>
+<body>
+
+<a class="skip" href="#story-text">Skip the animation and read the story</a>
+
+<!-- ── the pinned stage ─────────────────────────────────────────────────── -->
+<div class="rail" role="navigation" aria-label="Chapter rail">
+  <ol id="rail-list"></ol>
+  <div class="rail-meter" aria-hidden="true"><i id="rail-fill"></i></div>
+</div>
+
+<div class="scroller">
+<main id="stage" class="stage">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <p class="kicker">CRP445 <span aria-hidden="true">·</span> The Long Scroll</p>
+    <h1 class="chapter" id="chapter">Cold open</h1>
+    <p class="counter"><span id="counter">0</span><span class="counter-unit" id="counter-unit">Ma</span></p>
+  </header>
+
+  <section class="caption" aria-live="polite">
+    <p class="lede" id="lede"></p>
+    <p class="attrib" id="attrib"></p>
+  </section>
+
+  <footer class="foot">
+    <span class="case">Case <span id="case-no">01</span> <span aria-hidden="true">/</span> 26</span>
+    <button id="text-toggle" class="ghost" type="button" aria-pressed="false">Read as text</button>
+    <span class="progress"><span id="pct">0</span>%</span>
+  </footer>
+</main>
+
+<!-- the scroll distance that drives the stage -->
+<div class="spacer" aria-hidden="true"></div>
+</div>
+
+<!-- ── the accessible, scroll-free route through the same story ─────────── -->
+<section id="story-text" class="text-route" hidden aria-labelledby="text-title">
+  <div class="text-inner">
+    <p class="kicker">The same argument, without motion</p>
+    <h2 id="text-title">The 4.5-Billion-Year Clock</h2>
+    <p class="standfirst" id="text-standfirst"></p>
+    <ol id="text-beats"></ol>
+    <dl class="claims" id="text-claims"></dl>
+    <p class="sources" id="text-sources"></p>
+    <button id="text-back" class="ghost" type="button">Back to the scroll</button>
+  </div>
+</section>
+
+<noscript>
+  <div class="text-inner">
+    <p>This page needs JavaScript for the scroll stage. The story is also printed in
+    <code>story.json</code> and in the paper handout.</p>
+  </div>
+</noscript>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
