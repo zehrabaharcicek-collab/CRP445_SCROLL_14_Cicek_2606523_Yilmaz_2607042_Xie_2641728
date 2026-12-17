@@ -5,8 +5,8 @@
   "standfirst": "What does one more floor take from the street?",
   "anchor": "envelope.canopy_m",
   "counterArgument": {
-    "objection": "Higher buildings add housing near transit, lower per-capita land use, and at 39.9 N a June noon shadow offers welcome summer cooling.",
-    "answer": "June noon at 71 deg is the shortest shadow of the year. Add one floor and the same facade casts a 59.8 m shadow across the 24.0 m street in December—so height is a seasonal public trade-off that must state its date and latitude."
+    "objection": "Higher buildings add housing near transit, lower per-capita land use, and at 39.9 N a June noon shadow ({envelope.shadow_m}) offers welcome summer cooling.",
+    "answer": "June noon at {solar.june_altitude_deg} is the shortest shadow of the year. Add one floor and the same facade casts a {envelope.winter_shadow_m} shadow across the {envelope.street_m} street in December—so height is a seasonal public trade-off that must state its date and latitude."
   },
   "beats": [
     {

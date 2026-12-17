@@ -31,3 +31,13 @@ Asked for: Case 14 true-scale metric street section, sun path arc, date/hour/lat
 Result:   all six scenes rendered cleanly in headless Chrome (`1440x900`); P02 live-hour gate passed (changing `hour` from `12:00` to `15:00` moved only the shadow polygon across the 24.0 m street and updated the frame stamp while the section stayed fixed); `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> 11/12 PASS (Check 4 now PASS with 3 dated prompt entries; only Check 3 commit count 3/5 remains)
 Changed:  fixed starter `overflow-x: hidden` sticky issue (`overflow-x: clip` + fixed stage), moved b4 `.trade-note` into a two-column flex footer caption so it never overlaps the bottom-left `21 JUNE · 12:00 · 39.9 N` frame stamp, added architectural hatch to the shadow polygon, and stripped every story-number fallback literal from `src/app.js`
 Time:     28 min
+
+## 2026-12-17  P03 data
+
+Prompt:   prompts/P03_data.md
+Door:     CLI (Terminal)
+Driver:   Wanqing Xie (reviewed by Zehra Bahar Çiçek)
+Asked for: route every printed numeral (stage, counter, dimensions, counter-argument prose, and text route) through `formatClaim()`, add orphan-claim and solar-altitude checks in `src/engine.js`, write `tests/boundary.mjs`, and verify a deliberate break fails loudly
+Result:   `node tests/boundary.mjs` passed all 10 assertions (`0.5099 -> 2`, `0.51 -> 3`, `shadowLength(30, 45) = 30.0`, `shadowLength(30, 71) = 10.3`, `shadowLength(30, 26.66) = 59.8`, plus 5 malformed-input rejections); deliberate removal of `envelope.canopy_m.source` failed `vectors.mjs` with `FAIL claims audit: claim envelope.canopy_m: no source`; restored cleanly; `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> 11/12 PASS (4/5 commits)
+Changed:  replaced hardcoded numerals inside `story.json` `counterArgument` prose with `{claim.key}` tokens resolved via pure `interpolateClaims()` -> `formatClaim()` in `src/engine.js`, and routed `street_m` and `solar.june_altitude_deg` directly from `story.claims` so live edits update both stage geometry and text route simultaneously
+Time:     18 min

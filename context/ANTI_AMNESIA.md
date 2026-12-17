@@ -14,7 +14,7 @@ Do **not** read `MEMORY.md` or `PROMPTS.md` first. They are logs of earlier sess
 
 - This page runs on **localhost:5414** and serves one document (`index.html`) plus one pure engine (`src/engine.js`) and one renderer (`src/app.js`).
 - The claim is **envelope.canopy_m = 18.4 m**, and its source line says **Measured street trees and building edges, 12 blocks**.
-- We are on **P03**: P00–P02 done, P03 next.
+- We are on **P04**: P00–P03 done, P04 next.
 
 ## Team
 

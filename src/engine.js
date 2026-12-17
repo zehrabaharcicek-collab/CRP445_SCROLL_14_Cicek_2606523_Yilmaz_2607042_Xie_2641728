@@ -192,7 +192,46 @@ export function auditClaims(story) {
   for (const ref of printed) {
     if (!claims[ref]) problems.push(`printed claim "${ref}" is not defined`);
   }
+  const printedSet = new Set(printed);
+  for (const key of Object.keys(claims)) {
+    if (!printedSet.has(key)) problems.push(`orphan claim "${key}" is not referenced by any beat`);
+  }
+  for (const b of beats) {
+    const s = b.scene || {};
+    if (s.solar_altitude_deg !== undefined) {
+      const alt = Number(s.solar_altitude_deg);
+      if (!Number.isFinite(alt) || alt <= 0 || alt >= 90) {
+        problems.push(`beat ${b.id}: solar_altitude_deg must be between 0 and 90`);
+      }
+    }
+  }
   return problems;
+}
+
+/**
+ * Pure horizontal shadow length L = H / tan(h) for facade height H > 0
+ * and solar altitude 0 < h < 90 degrees.
+ */
+export function shadowLength(facadeM, altitudeDeg) {
+  const h = Number(facadeM);
+  const deg = Number(altitudeDeg);
+  if (!Number.isFinite(h) || h <= 0) throw new Error('shadowLength: facadeM must be positive');
+  if (!Number.isFinite(deg) || deg <= 0 || deg >= 90) {
+    throw new Error('shadowLength: altitudeDeg must be strictly between 0 and 90');
+  }
+  return h / Math.tan((deg * Math.PI) / 180);
+}
+
+/**
+ * Interpolate `{claim.key}` tokens strictly via formatClaim(), so even prose
+ * numbers stay bound to story.json with a single formatting path.
+ */
+export function interpolateClaims(template, claims) {
+  return String(template || '').replace(/\{([a-zA-Z0-9_.-]+)\}/g, (full, key) => {
+    const claim = claims && claims[key];
+    if (!claim) throw new Error(`interpolateClaims: unknown claim key "${key}"`);
+    return formatClaim(claim);
+  });
 }
 
 /**

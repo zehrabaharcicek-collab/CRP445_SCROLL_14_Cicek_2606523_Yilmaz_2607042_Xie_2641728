@@ -10,7 +10,7 @@
 
 import {
   resolve, clamp01, lerp, smoothstep, easeOutExpo,
-  formatClaim, auditClaims,
+  formatClaim, auditClaims, shadowLength, interpolateClaims,
 } from './engine.js';
 
 const STORY_URL = new URL('../story.json', import.meta.url).href;
@@ -243,8 +243,8 @@ function paintText(r) {
 
   if (beat.id === 'b4' && state.story.counterArgument) {
     dom.tradeNote.hidden = false;
-    dom.tradeObjection.textContent = 'Objection: ' + state.story.counterArgument.objection;
-    dom.tradeAnswer.textContent = 'Answer: ' + state.story.counterArgument.answer;
+    dom.tradeObjection.textContent = 'Objection: ' + interpolateClaims(state.story.counterArgument.objection, state.story.claims);
+    dom.tradeAnswer.textContent = 'Answer: ' + interpolateClaims(state.story.counterArgument.answer, state.story.claims);
   } else {
     dom.tradeNote.hidden = true;
   }
@@ -324,8 +324,9 @@ function parseHour(hourStr) {
  * Changing hour OR solar_altitude_deg moves the shadow polygon without moving
  * the street section.
  */
-function computeShadowFromScene(scene, facadeM) {
-  const baseAltDeg = Number(scene.solar_altitude_deg);
+function computeShadowFromScene(scene, facadeM, story) {
+  const altClaim = story && story.claims && story.claims['solar.june_altitude_deg'];
+  const baseAltDeg = Number(altClaim ? altClaim.value : scene.solar_altitude_deg);
   const hourVal = parseHour(scene.hour);
   const deltaH = hourVal - 12;
   const hourAngleRad = (deltaH * 15 * Math.PI) / 180;
@@ -337,7 +338,7 @@ function computeShadowFromScene(scene, facadeM) {
   }
 
   const altRad = (effAltDeg * Math.PI) / 180;
-  const shadowM = facadeM / Math.tan(altRad);
+  const shadowM = shadowLength(facadeM, effAltDeg);
   const azDeg = Number(scene.solar_azimuth_deg) + deltaH * 15;
   const dir = azDeg >= 180 ? 1 : -1;
 
@@ -348,7 +349,7 @@ function computeShadowFromScene(scene, facadeM) {
  * Shared architectural drawing frame and metric scale, computed once per frame.
  * Every beat sits in this exact frame so the street section never jumps.
  */
-function computeLayout(w, h, scene) {
+function computeLayout(w, h, scene, story) {
   const narrow = w < 640;
   const padL = narrow ? 18 : Math.max(44, Math.min(112, w * 0.08));
   const padR = narrow ? 18 : Math.max(120, Math.min(180, w * 0.14));
@@ -358,7 +359,8 @@ function computeLayout(w, h, scene) {
   const fw = Math.max(200, w - padL - padR);
   const fh = Math.max(180, bottom - top);
 
-  const streetM = Number(scene.street_m);
+  const streetClaim = story && story.claims && story.claims['envelope.street_m'];
+  const streetM = Number(streetClaim ? streetClaim.value : scene.street_m);
   const bldgSideM = narrow ? 7 : 12;
   const totalWidthM = streetM + bldgSideM * 2;
   const totalHeightM = 46;
@@ -456,8 +458,8 @@ function drawDimension(g, x1, x2, y, label, col = ink(0.75)) {
  * Single shadow polygon function driven strictly by story.json scene inputs:
  * facade_m, solar_altitude_deg, solar_azimuth_deg, hour.
  */
-function drawShadowPolygon(g, L, scene, facadeM, { showRay = true, opacity = 0.72 } = {}) {
-  const geom = computeShadowFromScene(scene, facadeM);
+function drawShadowPolygon(g, L, scene, facadeM, story, { showRay = true, opacity = 0.72 } = {}) {
+  const geom = computeShadowFromScene(scene, facadeM, story);
   const facadeTopY = L.groundY - facadeM * L.pxPerM;
   const casterX = geom.dir > 0 ? L.streetLeft : L.streetRight;
   const rawEndX = casterX + geom.dir * geom.shadowM * L.pxPerM;
@@ -522,8 +524,8 @@ function drawShadowPolygon(g, L, scene, facadeM, { showRay = true, opacity = 0.7
 // ── six Case 14 scenes (all deterministic functions of resolved state) ──────
 const SCENES = {
   // Beat 0: Cold open — a view before and after one building; the building rises once.
-  cold_open(g, { w, h, r, scene }) {
-    const L = computeLayout(w, h, scene);
+  cold_open(g, { w, h, r, scene, story }) {
+    const L = computeLayout(w, h, scene, story);
     drawFrame(g, L, scene, false);
     drawGround(g, L, 0.35);
 
@@ -562,7 +564,7 @@ const SCENES = {
 
   // Beat 1: The section — street width, both facades, the sky gap; the section draws.
   section(g, { w, h, r, scene, story }) {
-    const L = computeLayout(w, h, scene);
+    const L = computeLayout(w, h, scene, story);
     drawFrame(g, L, scene, false);
 
     const reveal = smoothstep(clamp01(r.local * 1.5 + 0.2));
@@ -590,7 +592,7 @@ const SCENES = {
 
   // Beat 2: The sun — sun path arc, one hour marked; the marker travels the path.
   sun_path(g, { w, h, r, scene, story }) {
-    const L = computeLayout(w, h, scene);
+    const L = computeLayout(w, h, scene, story);
     drawFrame(g, L, scene, true);
     drawGround(g, L, 0.38);
 
@@ -621,7 +623,8 @@ const SCENES = {
     g.setLineDash([]);
 
     // Active June sun marker travelling along the arc to target altitude
-    const targetAlt = Number(scene.solar_altitude_deg);
+    const altClaim = story.claims['solar.june_altitude_deg'];
+    const targetAlt = Number(altClaim ? altClaim.value : scene.solar_altitude_deg);
     const curAlt = lerp(18, targetAlt, smoothstep(clamp01(r.local * 1.25 + 0.1)));
     const aRad = (curAlt * Math.PI) / 180;
     const sx = L.cx - Math.cos(aRad) * radius;
@@ -644,7 +647,6 @@ const SCENES = {
     g.arc(sx, sy, 11, 0, Math.PI * 2);
     g.stroke();
 
-    const altClaim = story.claims['solar.june_altitude_deg'];
     if (altClaim) {
       g.font = '500 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
       g.fillStyle = sunCol(0.95);
@@ -656,7 +658,7 @@ const SCENES = {
 
   // Beat 3: The number — 18.4 m of canopy; deliberate restraint and whitespace.
   canopy_claim(g, { w, h, scene, story }) {
-    const L = computeLayout(w, h, scene);
+    const L = computeLayout(w, h, scene, story);
     drawFrame(g, L, scene, true);
     drawGround(g, L, 0.35);
 
@@ -695,7 +697,7 @@ const SCENES = {
 
   // Beat 4: The trade — one more floor rises; the shadow polygon grows from story.json.
   shadow_trade(g, { w, h, r, scene, story }) {
-    const L = computeLayout(w, h, scene);
+    const L = computeLayout(w, h, scene, story);
     drawFrame(g, L, scene, true);
     drawGround(g, L, 0.45);
 
@@ -709,7 +711,7 @@ const SCENES = {
     const rightPx = Number(scene.right_facade_m ?? baseM * 0.89) * L.pxPerM;
 
     // Draw shadow polygon FIRST so building edges stay sharp over it
-    const shadow = drawShadowPolygon(g, L, scene, currentFacadeM, { showRay: true, opacity: 0.72 });
+    const shadow = drawShadowPolygon(g, L, scene, currentFacadeM, story, { showRay: true, opacity: 0.72 });
 
     // Base building + added floor highlighted in accent
     drawBuilding(g, L.streetLeft - L.bldgW, L.groundY, L.bldgW, basePx, { floors: 9, fillAlpha: 0.09, strokeAlpha: 0.55 });
@@ -731,13 +733,13 @@ const SCENES = {
   },
 
   // Beat 5: Coda — the section, the shadow, no labels, nothing moves.
-  coda(g, { w, h, scene }) {
-    const L = computeLayout(w, h, scene);
+  coda(g, { w, h, scene, story }) {
+    const L = computeLayout(w, h, scene, story);
     drawFrame(g, L, scene, true);
     drawGround(g, L, 0.35);
 
     const facadeM = Number(scene.facade_m);
-    drawShadowPolygon(g, L, scene, facadeM, { showRay: false, opacity: 0.65 });
+    drawShadowPolygon(g, L, scene, facadeM, story, { showRay: false, opacity: 0.65 });
     drawBuilding(g, L.streetLeft - L.bldgW, L.groundY, L.bldgW, facadeM * L.pxPerM, { fillAlpha: 0.08, strokeAlpha: 0.45 });
     drawBuilding(g, L.streetRight, L.groundY, L.bldgW, facadeM * 0.8 * L.pxPerM, { fillAlpha: 0.06, strokeAlpha: 0.38 });
   },
@@ -766,8 +768,8 @@ function buildTextRoute(story) {
   }
 
   if (story.counterArgument && dom.textObjection && dom.textAnswer) {
-    dom.textObjection.textContent = 'Objection: ' + story.counterArgument.objection;
-    dom.textAnswer.textContent = 'Answer: ' + story.counterArgument.answer;
+    dom.textObjection.textContent = 'Objection: ' + interpolateClaims(story.counterArgument.objection, story.claims);
+    dom.textAnswer.textContent = 'Answer: ' + interpolateClaims(story.counterArgument.answer, story.claims);
   }
 
   dom.textClaims.innerHTML = '';
