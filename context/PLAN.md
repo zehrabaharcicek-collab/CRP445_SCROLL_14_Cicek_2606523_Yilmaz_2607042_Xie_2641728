@@ -7,7 +7,7 @@
 ## The twelve phases
 
 - [x] **P00 setup** — `SETUP_PROMPT.md` authored, 8-question interview answered, scaffold approved (2026-12-17)
-- [ ] **P01 spine** — `story.json` with six beats, anchor + derived claims, and solar scene parameters; no pixels
+- [x] **P01 spine** — `story.json` with six beats, anchor + derived claims, and solar scene parameters; no pixels (2026-12-17)
 - [ ] **P02 stage** — one pinned stage, one scroll driver, six true-scale section/sun/shadow scenes
 - [ ] **P03 data** — every numeral bound to a claim through `formatClaim()`; audit empty and tested by breaking
 - [ ] **P04 type** — single fluid type scale (320–2560 px), measure 55–75 ch, one accent colour, 0.58 rem mono date/hour inside frame
@@ -24,7 +24,7 @@
 | phase | gate | status |
 |---|---|---|
 | P00 | scaffold + `node tools/vectors.mjs` | PASS (2026-12-17) |
-| P01 | `node tools/vectors.mjs` + `story.json` schema & scene solar data | NOT_RUN |
+| P01 | `node tools/vectors.mjs` + `story.json` schema & scene solar data | PASS (2026-12-17) |
 | P02 | deterministic 6-beat section/sun/shadow stage; changing hour moves shadow only | NOT_RUN |
 | P03 | claims audit empty + fails cleanly when broken + boundary test | NOT_RUN |
 | P04 | legible at 320, 375, 768, 1440, 2560 px without a second layout | NOT_RUN |
@@ -38,7 +38,7 @@
 
 ## Next action
 
-`P01`: author `story.json` for Case 14 from `reference/case_14.json` with all six beats, anchor + derived claims (`envelope.canopy_m`, `envelope.street_m`, `envelope.shadow_m`), and solar parameters (`date`, `latitude`, `hour`, `solar_altitude_deg`, `solar_azimuth_deg`, `facade_m`) in the scene objects, with no pixels or rendering code yet.
+`P02`: implement the pinned stage and Case 14's six true-scale section/sun/shadow scenes in `index.html`, `src/app.js`, and `styles/stage.css`, reading every solar parameter from `story.json` and stamping `date`, `hour`, and `latitude` inside the frame.
 
 ## Risks, in the order they will bite
 

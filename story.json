@@ -4,6 +4,10 @@
   "title": "Six Floors of Sky",
   "standfirst": "What does one more floor take from the street?",
   "anchor": "envelope.canopy_m",
+  "counterArgument": {
+    "objection": "Higher buildings add housing near transit, lower per-capita land use, and at 39.9 N a June noon shadow offers welcome summer cooling.",
+    "answer": "June noon at 71 deg is the shortest shadow of the year. Add one floor and the same facade casts a 59.8 m shadow across the 24.0 m street in December—so height is a seasonal public trade-off that must state its date and latitude."
+  },
   "beats": [
     {
       "id": "b0",
@@ -13,7 +17,17 @@
       "line": "A view before and after one building.",
       "claims": [],
       "scene": {
-        "kind": "tape"
+        "kind": "cold_open",
+        "street_m": 24.0,
+        "canopy_m": 18.4,
+        "base_facade_m": 18.0,
+        "facade_m": 27.0,
+        "date": "21 June",
+        "hour": "12:00",
+        "latitude": 39.9,
+        "latitude_label": "39.9 N",
+        "solar_altitude_deg": 71,
+        "solar_azimuth_deg": 180
       }
     },
     {
@@ -26,9 +40,18 @@
         "envelope.street_m"
       ],
       "scene": {
-        "kind": "sweep",
-        "cols": 20,
-        "rows": 8
+        "kind": "section",
+        "street_m": 24.0,
+        "canopy_m": 18.4,
+        "left_facade_m": 27.0,
+        "right_facade_m": 24.0,
+        "facade_m": 27.0,
+        "date": "21 June",
+        "hour": "12:00",
+        "latitude": 39.9,
+        "latitude_label": "39.9 N",
+        "solar_altitude_deg": 71,
+        "solar_azimuth_deg": 180
       }
     },
     {
@@ -38,12 +61,20 @@
       "end": 0.51,
       "line": "Elevation by hour, by season.",
       "claims": [
-        "envelope.canopy_m"
+        "solar.june_altitude_deg"
       ],
       "scene": {
-        "kind": "drift",
-        "count": 260,
-        "seed": 11
+        "kind": "sun_path",
+        "street_m": 24.0,
+        "canopy_m": 18.4,
+        "facade_m": 27.0,
+        "date": "21 June",
+        "hour": "12:00",
+        "latitude": 39.9,
+        "latitude_label": "39.9 N",
+        "solar_altitude_deg": 71,
+        "winter_altitude_deg": 26.7,
+        "solar_azimuth_deg": 180
       }
     },
     {
@@ -52,10 +83,21 @@
       "start": 0.51,
       "end": 0.68,
       "line": "Eighteen point four metres of canopy.",
-      "claims": [],
+      "claims": [
+        "envelope.canopy_m",
+        "envelope.canopy_ratio"
+      ],
       "scene": {
-        "kind": "band",
-        "value": 0.5
+        "kind": "canopy_claim",
+        "street_m": 24.0,
+        "canopy_m": 18.4,
+        "facade_m": 27.0,
+        "date": "21 June",
+        "hour": "12:00",
+        "latitude": 39.9,
+        "latitude_label": "39.9 N",
+        "solar_altitude_deg": 71,
+        "solar_azimuth_deg": 180
       }
     },
     {
@@ -65,16 +107,23 @@
       "end": 0.86,
       "line": "One more floor costs somebody's afternoon.",
       "claims": [
-        "envelope.shadow_m"
+        "envelope.shadow_m",
+        "envelope.winter_shadow_m"
       ],
       "scene": {
-        "kind": "stack",
-        "parts": [
-          0.5,
-          0.25,
-          0.15,
-          0.1
-        ]
+        "kind": "shadow_trade",
+        "street_m": 24.0,
+        "canopy_m": 18.4,
+        "base_facade_m": 27.0,
+        "extra_floor_m": 3.0,
+        "facade_m": 30.0,
+        "date": "21 June",
+        "hour": "12:00",
+        "latitude": 39.9,
+        "latitude_label": "39.9 N",
+        "solar_altitude_deg": 71,
+        "winter_altitude_deg": 26.7,
+        "solar_azimuth_deg": 180
       }
     },
     {
@@ -85,9 +134,16 @@
       "line": "Sky is a shared resource with a private price.",
       "claims": [],
       "scene": {
-        "kind": "wave",
-        "lanes": 7,
-        "amplitude": 0.45
+        "kind": "coda",
+        "street_m": 24.0,
+        "canopy_m": 18.4,
+        "facade_m": 30.0,
+        "date": "21 June",
+        "hour": "12:00",
+        "latitude": 39.9,
+        "latitude_label": "39.9 N",
+        "solar_altitude_deg": 71,
+        "solar_azimuth_deg": 180
       }
     }
   ],
@@ -97,21 +153,42 @@
       "value": 18.4,
       "unit": "m",
       "digits": 1,
-      "source": "Building envelopes, street widths, and the solar geometry that decides a view."
+      "source": "Measured street trees and building edges, 12 blocks"
     },
     "envelope.street_m": {
       "label": "street width",
       "value": 24.0,
       "unit": "m",
       "digits": 1,
-      "source": "Measured, 12 blocks"
+      "source": "Measured street cross-sections, 12 blocks"
+    },
+    "envelope.canopy_ratio": {
+      "label": "canopy-to-width ratio",
+      "value": 0.767,
+      "unit": "ratio",
+      "digits": 3,
+      "source": "Derived: 18.4 m canopy / 24.0 m street width; arithmetic in docs/HANDCHECK.md"
+    },
+    "solar.june_altitude_deg": {
+      "label": "solar altitude at noon, June",
+      "value": 71,
+      "unit": "deg",
+      "digits": 0,
+      "source": "Solar geometry at 39.9 N latitude, 21 June 12:00"
     },
     "envelope.shadow_m": {
       "label": "shadow of a 30 m facade",
       "value": 10.3,
       "unit": "m",
       "digits": 1,
-      "source": "Solar altitude 71 deg, 39.9 N, June noon"
+      "source": "30 m / tan(71 deg) at 39.9 N, 21 June 12:00"
+    },
+    "envelope.winter_shadow_m": {
+      "label": "December noon shadow of a 30 m facade",
+      "value": 59.8,
+      "unit": "m",
+      "digits": 1,
+      "source": "Derived: 30 m / tan(26.66 deg) at 39.9 N, 21 December 12:00"
     }
   },
   "sources": "Building envelopes, street widths, and the solar geometry that decides a view."
