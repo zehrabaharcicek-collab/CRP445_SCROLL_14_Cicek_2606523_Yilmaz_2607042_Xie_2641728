@@ -157,13 +157,16 @@ function fetchJson(url) {
 
 function fail(err) {
   console.error(err);
+  dom.stage.style.display = '';
+  if (dom.textRoute) dom.textRoute.hidden = true;
   dom.chapter.textContent = 'This page cannot start';
+  dom.counterValue.textContent = '';
+  dom.counterUnit.textContent = '';
   dom.counter.style.opacity = '0';
   dom.lede.textContent =
     'story.json did not load or did not pass its audit. Fix the data file and reload. ' +
     'This page never invents its own numbers.';
   dom.attrib.textContent = String(err && err.message ? err.message : err);
-  if (dom.textRoute) dom.textRoute.hidden = false;
 }
 
 // ── scroll → progress (zero layout reads during scroll; travel cached on resize) ─

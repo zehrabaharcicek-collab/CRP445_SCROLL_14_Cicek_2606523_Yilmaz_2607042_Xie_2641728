@@ -101,3 +101,13 @@ Asked for: keyboard-only Tab/Enter/Escape pass, visible focus rings, contrast au
 Result:   real CDP keyboard test confirmed `Tab -> .skip -> Enter -> #story-text (visible & focused, 6 beats, 6 claims) -> Tab -> #text-back -> Escape -> #text-toggle`; `missingClaims: []`; `375 px` text route `overflow: false`; all WCAG contrast pairs `>= 5.93:1`; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
 Changed:  fixed real skip-link bug where activating `.skip` left `#story-text` hidden; added click handler on `.skip`, `tabindex="-1"` on `#story-text`, focus ring on `.text-route:focus`, and focus return to `#text-toggle` on exit
 Time:     16 min
+
+## 2026-12-17  P10 harden
+
+Prompt:   prompts/P10_harden.md
+Door:     App (Antigravity)
+Driver:   Zehra Bahar Çiçek (reviewed by Sudenur Yılmaz)
+Asked for: execute all five deliberate failures on Case 14 (missing source, end=0.98, missing story.json, reduced motion, renamed claim key), record exact evidence and guards in `docs/RECOVERY.md`, and run a fresh cold-start drill against `context/ANTI_AMNESIA.md`
+Result:   all 5 faults tested live against `http://localhost:5414/` and `node tools/vectors.mjs` and cleanly restored; fresh zero-context research subagent answered claim (`envelope.canopy_m = 18.4 m`), port (`5414`), and phase (`P10`) in one read of `context/ANTI_AMNESIA.md`; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
+Changed:  caught and fixed real bug in `src/app.js` `fail(err)` where showing empty `#story-text` (`z-index: 30`) obscured the error heading and diagnostic string on `.stage`
+Time:     18 min
