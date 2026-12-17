@@ -163,7 +163,7 @@
       "source": "Measured street cross-sections, 12 blocks"
     },
     "envelope.canopy_ratio": {
-      "label": "canopy-to-width ratio",
+      "label": "canopy share of street width",
       "value": 0.767,
       "unit": "ratio",
       "digits": 3,

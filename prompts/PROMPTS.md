@@ -61,3 +61,13 @@ Asked for: 9-row motion table (including 3 "nothing moves" rows) in `docs/eviden
 Result:   wrote `docs/evidence/P05_motion.md`; set `.counter` transition to `none` and chapter transition to `320 ms`; verified `prefers-reduced-motion: reduce` in headless Chrome CDP (`textHidden: false`, full 6 beats + counter-argument + 6 claims + sources rendered cleanly); `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
 Changed:  removed `220 ms` opacity transition from `.counter` so `18.4 m` and other claims can never be caught mid-fade in a capture; trimmed chapter heading animation from `360 ms` to `320 ms`
 Time:     15 min
+
+## 2026-12-17  P06 craft
+
+Prompt:   prompts/P06_craft.md
+Door:     App (Antigravity)
+Driver:   Wanqing Xie (reviewed by Sudenur Yılmaz)
+Asked for: capture all six required PNG screenshots into `docs/screenshots/` (`01_open.png` through `06_mobile.png`), review all six side by side for rhythm, restraint, and composition at `1440 px` and `375 px`, fix any flaw, and re-verify
+Result:   all six captures produced via headless Chrome CDP (`129 KB–879 KB`, every file well under `1.5 MB`), `overflow: false` at both `1440 px` and `375 px`; reviewed side by side and verified clear visual progression across `b0`, `b2`, `b3`, `b4`, `#story-text`, and `375 px` mobile; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
+Changed:  spotted duplicate wording (`CANOPY-TO-WIDTH RATIO: 0.767 RATIO`) on `03_claim.png` and `06_mobile.png` during side-by-side review; refined `envelope.canopy_ratio.label` in `story.json` to `"canopy share of street width"` and re-captured `03_claim.png`, `05_text.png`, and `06_mobile.png`
+Time:     18 min
