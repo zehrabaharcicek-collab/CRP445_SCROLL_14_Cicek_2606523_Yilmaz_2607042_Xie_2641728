@@ -14,7 +14,7 @@
 - [x] **P05 motion** — motion table, 600 ms budget, zero number tweening, `prefers-reduced-motion` `#story-text` route (2026-12-17)
 - [x] **P06 craft** — composition, rhythm, 375 px & 1440 px, six required captures in `docs/screenshots/` (2026-12-17)
 - [x] **P07 claim check** — three independent hand calculations (Bahar, Sude, Wanqing) + reverse check in `docs/HANDCHECK.md` (2026-12-17)
-- [ ] **P08 performance** — first load under 6 MB, 4x CPU throttle, no long task over 100 ms, frame < 16 ms
+- [x] **P08 performance** — first load under 6 MB, 4x CPU throttle, no long task over 100 ms, frame < 16 ms (2026-12-17)
 - [ ] **P09 accessibility** — keyboard-only Tab pass, visible focus ring, contrast >= 4.5:1 / 3:1, `docs/AUDIT.md`
 - [ ] **P10 harden** — five deliberate failures in `docs/RECOVERY.md` + fresh cold-start drill via `context/ANTI_AMNESIA.md`
 - [ ] **P11 package** — clean clone 12/12 `probe.mjs`, frozen captures, 4-minute defence and live-edit rehearsal
@@ -31,14 +31,14 @@
 | P05 | `prefers-reduced-motion` renders full argument; no number tweens | PASS (2026-12-17) |
 | P06 | 6 captures exist in `docs/screenshots/` and hold at 1440 & 375 px | PASS (2026-12-17) |
 | P07 | `docs/HANDCHECK.md` matches `story.json` (forward + reverse check) | PASS (2026-12-17) |
-| P08 | first load < 6 MB, no long task > 100 ms (`docs/evidence/P08_performance.md`) | NOT_RUN |
+| P08 | first load < 6 MB, no long task > 100 ms (`docs/evidence/P08_performance.md`) | PASS (2026-12-17) |
 | P09 | keyboard + reduced motion + contrast audit (`docs/AUDIT.md`) | NOT_RUN |
 | P10 | 5 deliberate faults + cold-start drill (`docs/RECOVERY.md`) | NOT_RUN |
 | P11 | clean clone `node tools/probe.mjs .` exit code 0 + live edit defended | NOT_RUN |
 
 ## Next action
 
-`P08`: measure total offline first-load byte budget, profile a 30-second scroll at `1440x900` under `4x CPU` throttling via CDP, verify zero long tasks over `100 ms` and frame draw time `< 16 ms`, and record exact measurements in `docs/evidence/P08_performance.md`.
+`P09`: run the keyboard-only Tab pass (skip link, toggle, back button, `Escape` return, zero focus traps), verify contrast ratios and `#story-text` completeness under reduced motion, and complete `docs/AUDIT.md` with an independent auditor (Bahar auditing Wanqing's P09 pass).
 
 ## Risks, in the order they will bite
 

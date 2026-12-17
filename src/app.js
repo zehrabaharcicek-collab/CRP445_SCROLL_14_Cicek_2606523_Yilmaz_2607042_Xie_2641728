@@ -55,6 +55,8 @@ const state = {
   dpr: 1,
   w: 0,
   h: 0,
+  travel: 1,
+  rootPx: 16,
   dirty: true,
 };
 
@@ -157,12 +159,10 @@ function fail(err) {
   if (dom.textRoute) dom.textRoute.hidden = false;
 }
 
-// ── scroll → progress ───────────────────────────────────────────────────────
+// ── scroll → progress (zero layout reads during scroll; travel cached on resize) ─
 function onScroll() {
-  const spacer = document.querySelector('.spacer');
   const top = window.scrollY;
-  const travel = Math.max(1, spacer.offsetHeight - window.innerHeight);
-  const nextProgress = clamp01(top / travel);
+  const nextProgress = clamp01(top / state.travel);
   if (nextProgress !== state.progress) {
     state.progress = nextProgress;
     state.dirty = true;
@@ -201,13 +201,14 @@ function tick() {
 
 function draw() {
   const r = resolve(state.beats, state.progress);
-  if (r.index !== state.lastIndex) {
+  const beatChanged = r.index !== state.lastIndex;
+  if (beatChanged) {
     const prev = state.lastIndex;
     state.lastIndex = r.index;
     applyBeat(r, prev !== -1);
+    paintText(r);
   }
   renderScene(r);
-  paintText(r);
 }
 
 function applyBeat(r, animateChapter = true) {
@@ -280,6 +281,9 @@ function resize() {
   if (!c) return;
   const w = state.stage.clientWidth;
   const h = state.stage.clientHeight;
+  const spacer = document.querySelector('.spacer');
+  state.travel = spacer ? Math.max(1, spacer.offsetHeight - window.innerHeight) : 1;
+  state.rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
   state.dpr = Math.min(2, window.devicePixelRatio || 1);
   c.width = Math.round(w * state.dpr);
   c.height = Math.round(h * state.dpr);
@@ -398,8 +402,7 @@ function drawFrame(g, L, scene, showStamp = true) {
 
   if (showStamp && scene.date && scene.hour && scene.latitude_label) {
     // Case 14 studio page: date and hour in mono, 0.58 rem, bottom-left inside the frame.
-    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-    const stampPx = (0.58 * rootPx).toFixed(2);
+    const stampPx = (0.58 * state.rootPx).toFixed(2);
     const label = `${scene.date} · ${scene.hour} · ${scene.latitude_label}`;
     g.font = `600 ${stampPx}px ${MONO_FAMILY}`;
     g.fillStyle = ink(0.76);

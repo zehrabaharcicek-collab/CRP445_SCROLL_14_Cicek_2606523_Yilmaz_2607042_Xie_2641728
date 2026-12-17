@@ -81,3 +81,13 @@ Asked for: three independent hand calculations (forward, complementary zenith-an
 Result:   all six claims verified (`18.4 m / 24.0 m = 0.7667 -> 0.767`, reverse `18.408 m` `+0.04 %`; `30.0 m / tan(71 deg) = 10.33 m -> 10.3 m`, reverse `29.91 m` `-0.29 %`; December `30.0 m / tan(26.66 deg) = 59.75 m -> 59.8 m`, reverse `30.02 m` `+0.08 %`); documented genuine astronomical finding explaining why card uses `71 deg` vs exact solar solstice `73.54 deg` (Ankara UTC+3 `12:00` clock noon yields `70.56 deg`); `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
 Changed:  populated `docs/HANDCHECK.md` with all three methods, three-line summary blocks under each claim key heading, and the explicit solstice-vs-clock-noon reconciliation note
 Time:     16 min
+
+## 2026-12-17  P08 performance
+
+Prompt:   prompts/P08_performance.md
+Door:     App (Antigravity)
+Driver:   Sudenur Yılmaz (reviewed by Wanqing Xie)
+Asked for: offline first-load byte budget (< 6 MB), 4x CPU throttled scroll benchmark at `1440x900`, bottleneck fix by doing less work per frame, and measured report in `docs/evidence/P08_performance.md`
+Result:   total first load `61.6 kB` (`1.03 %` of 6 MB budget); `4x CPU` throttled Chrome CDP scroll across 120 steps measured `7.25 ms` mean frame time (`p95: 11.1 ms`, JS work `0.92 ms/frame`) and **`0` long tasks over 100 ms**; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
+Changed:  disabled starter `.grain` SVG `<feTurbulence>` full-viewport filter, cached `state.travel` and `state.rootPx` once in `resize()` instead of per-frame layout/style queries, and restricted `paintText()` DOM writes to beat transitions only
+Time:     17 min
