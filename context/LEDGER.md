@@ -46,3 +46,15 @@ Rejected: putting three `Surname_ID` pairs or non-ASCII Turkish letters (`Ç/ı`
 Because: Check 1 is part of the 40-point deterministic grade (`probe.mjs` must remain unmodified and pass cleanly), while `docs/TEAM.md` is read by the human marker for team attribution.
 
 Undo cost: low (a folder rename at handover if the instructor specifies an alternate three-student pattern).
+
+---
+
+## 2026-12-17  one fluid five-size type scale instead of a mobile stylesheet fork
+
+Chosen: define three local faces (sans display, serif text, monospace technical labels), five fluid CSS custom-property sizes (`--t-display`, `--t-h2`, `--t-lede`, `--t-body`, `--t-mono`), two weights (`300`, `600`), one Cities-and-movement accent (`#63C594`, 9.36:1 contrast on `#0C0A08`) reserved for the anchor claim on `b3` and the active scroll indicator, and a single fluid horizontal gutter (`--gutter: max(clamp(1rem, 3.2vw, 3.4rem), calc((100vw - 84rem) / 2))`) plus `0.58 rem` mono date/hour stamp inside the drawing frame.
+
+Rejected: a `@media (max-width: 640px)` stylesheet overriding every font size and layout rule separately, and the starter's `--ink-faint: #6E6A63` caption colour (which failed WCAG 4.5:1 on small text). Replaced with `#938C80` (`5.93:1` on `#0C0A08`).
+
+Because: the Studio Guide P04 rule forbids a second mobile layout that drifts by P06, and verified CDP captures at `320`, `375`, `768`, `1440`, and `2560 px` confirm `scrollWidth <= innerWidth` and an intact sun path at `375 px` without any font-size media query.
+
+Undo cost: medium after P06 captures.

@@ -10,7 +10,7 @@
 - [x] **P01 spine** — `story.json` with six beats, anchor + derived claims, and solar scene parameters; no pixels (2026-12-17)
 - [x] **P02 stage** — one pinned stage, one scroll driver, six true-scale section/sun/shadow scenes (2026-12-17)
 - [x] **P03 data** — every numeral bound to a claim through `formatClaim()`; audit empty and tested by breaking (2026-12-17)
-- [ ] **P04 type** — single fluid type scale (320–2560 px), measure 55–75 ch, one accent colour, 0.58 rem mono date/hour inside frame
+- [x] **P04 type** — single fluid type scale (320–2560 px), measure 55–75 ch, one accent colour, 0.58 rem mono date/hour inside frame (2026-12-17)
 - [ ] **P05 motion** — motion table, 600 ms budget, zero number tweening, `prefers-reduced-motion` `#story-text` route
 - [ ] **P06 craft** — composition, rhythm, 375 px & 1440 px, six required captures in `docs/screenshots/`
 - [ ] **P07 claim check** — three independent hand calculations (Bahar, Sude, Wanqing) + reverse check in `docs/HANDCHECK.md`
@@ -27,7 +27,7 @@
 | P01 | `node tools/vectors.mjs` + `story.json` schema & scene solar data | PASS (2026-12-17) |
 | P02 | deterministic 6-beat section/sun/shadow stage; changing hour moves shadow only | PASS (2026-12-17) |
 | P03 | claims audit empty + fails cleanly when broken + boundary test | PASS (2026-12-17) |
-| P04 | legible at 320, 375, 768, 1440, 2560 px without a second layout | NOT_RUN |
+| P04 | legible at 320, 375, 768, 1440, 2560 px without a second layout | PASS (2026-12-17) |
 | P05 | `prefers-reduced-motion` renders full argument; no number tweens | NOT_RUN |
 | P06 | 6 captures exist in `docs/screenshots/` and hold at 1440 & 375 px | NOT_RUN |
 | P07 | `docs/HANDCHECK.md` matches `story.json` (forward + reverse check) | NOT_RUN |
@@ -38,7 +38,7 @@
 
 ## Next action
 
-`P04`: design the single fluid five-size type system in `styles/stage.css` (and mono `0.58 rem` frame stamp in `src/app.js`), measure contrast ratios (`>= 4.5:1` body, `>= 3:1` display), and verify legibility at `320`, `375`, `768`, `1440`, and `2560 px` without a second layout.
+`P05`: author the complete motion table in `docs/evidence/P05_motion.md` before tuning transitions, enforce `<= 600 ms` duration and zero claim-number tweening, and verify `prefers-reduced-motion: reduce` delivers the entire argument and claims via `#story-text`.
 
 ## Risks, in the order they will bite
 

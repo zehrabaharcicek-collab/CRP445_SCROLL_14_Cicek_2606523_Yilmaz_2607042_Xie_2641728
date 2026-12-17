@@ -41,3 +41,13 @@ Asked for: route every printed numeral (stage, counter, dimensions, counter-argu
 Result:   `node tests/boundary.mjs` passed all 10 assertions (`0.5099 -> 2`, `0.51 -> 3`, `shadowLength(30, 45) = 30.0`, `shadowLength(30, 71) = 10.3`, `shadowLength(30, 26.66) = 59.8`, plus 5 malformed-input rejections); deliberate removal of `envelope.canopy_m.source` failed `vectors.mjs` with `FAIL claims audit: claim envelope.canopy_m: no source`; restored cleanly; `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> 11/12 PASS (4/5 commits)
 Changed:  replaced hardcoded numerals inside `story.json` `counterArgument` prose with `{claim.key}` tokens resolved via pure `interpolateClaims()` -> `formatClaim()` in `src/engine.js`, and routed `street_m` and `solar.june_altitude_deg` directly from `story.claims` so live edits update both stage geometry and text route simultaneously
 Time:     18 min
+
+## 2026-12-17  P04 type
+
+Prompt:   prompts/P04_type.md
+Door:     App (Antigravity)
+Driver:   Zehra Bahar Çiçek (reviewed by Wanqing Xie)
+Asked for: single fluid 5-size type scale (3 local faces, 2 weights, 1 accent `#63C594`), measured WCAG contrast >= 4.5:1, anchor claim in display face at b3, `0.58 rem` mono date/hour inside frame, and verification across 320, 375, 768, 1440, 2560 px
+Result:   computed WCAG ratios (`#F2EDE4` 16.95:1, `#B5AEA2` 8.98:1, `#938C80` 5.93:1, `#63C594` 9.36:1 on `#0C0A08`); verified via headless Chrome CDP at all 5 widths with `overflow: false` (`scrollWidth <= innerWidth`) and confirmed that at `375 px` both facades (`5.5 m` side depth) and the full `b2` sun-path semicircle + `71 deg` marker survive intact; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
+Changed:  eliminated starter's `@media (max-width: 640px)` font-size fork and low-contrast `#6E6A63` faint token; capped editorial container at `84 rem` for `2560 px`; aligned chapter rail cleanly outside the `84 rem` frame
+Time:     22 min

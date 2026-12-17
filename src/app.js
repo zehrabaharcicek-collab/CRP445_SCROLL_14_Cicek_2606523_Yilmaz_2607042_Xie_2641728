@@ -308,9 +308,10 @@ function renderScene(r) {
 
 // ── Case 14 shared palette & true-scale metric geometry ─────────────────────
 const ink = (a = 1) => `rgba(242,237,228,${a})`;
-const accent = (a = 1) => `rgba(94,186,138,${a})`;
+const accent = (a = 1) => `rgba(99,197,148,${a})`;
 const sunCol = (a = 1) => `rgba(232,196,118,${a})`;
 const shadowCol = (a = 1) => `rgba(8,11,14,${a})`;
+const MONO_FAMILY = 'ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace';
 
 function parseHour(hourStr) {
   const m = String(hourStr || '12:00').match(/^(\d{1,2})(?::(\d{2}))?/);
@@ -351,27 +352,29 @@ function computeShadowFromScene(scene, facadeM, story) {
  */
 function computeLayout(w, h, scene, story) {
   const narrow = w < 640;
-  const padL = narrow ? 18 : Math.max(44, Math.min(112, w * 0.08));
-  const padR = narrow ? 18 : Math.max(120, Math.min(180, w * 0.14));
-  const top = narrow ? Math.max(132, h * 0.20) : Math.max(148, h * 0.20);
-  const bottom = narrow ? h - Math.max(225, h * 0.30) : h - Math.max(216, h * 0.26);
+  const maxContainer = 1344; // matches 84rem editorial gutter in stage.css
+  const gutter = Math.max(narrow ? 16 : Math.min(54, w * 0.032), (w - maxContainer) / 2);
+  const padL = gutter;
+  const padR = w > 960 ? Math.max(gutter, 148) : gutter;
+  const top = narrow ? Math.max(118, h * 0.17) : Math.max(146, h * 0.19);
+  const bottom = narrow ? h - Math.max(215, h * 0.29) : h - Math.max(198, h * 0.24);
 
   const fw = Math.max(200, w - padL - padR);
-  const fh = Math.max(180, bottom - top);
+  const fh = Math.max(170, bottom - top);
 
   const streetClaim = story && story.claims && story.claims['envelope.street_m'];
   const streetM = Number(streetClaim ? streetClaim.value : scene.street_m);
-  const bldgSideM = narrow ? 7 : 12;
+  const bldgSideM = narrow ? 5.5 : 12;
   const totalWidthM = streetM + bldgSideM * 2;
-  const totalHeightM = 46;
+  const totalHeightM = narrow ? 44 : 46;
 
-  const pxPerM = Math.min(fw / totalWidthM, fh / totalHeightM);
+  const pxPerM = Math.min((fw - 24) / totalWidthM, (fh - 28) / totalHeightM);
   const cx = padL + fw * 0.5;
   const streetW = streetM * pxPerM;
   const streetLeft = cx - streetW / 2;
   const streetRight = cx + streetW / 2;
   const bldgW = bldgSideM * pxPerM;
-  const groundY = top + fh * 0.80;
+  const groundY = top + fh * 0.79;
 
   return {
     narrow,
@@ -389,17 +392,20 @@ function computeLayout(w, h, scene, story) {
 
 function drawFrame(g, L, scene, showStamp = true) {
   const { x, y, w, h } = L.frame;
-  g.strokeStyle = ink(0.14);
+  g.strokeStyle = ink(0.16);
   g.lineWidth = 1;
   g.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
 
   if (showStamp && scene.date && scene.hour && scene.latitude_label) {
+    // Case 14 studio page: date and hour in mono, 0.58 rem, bottom-left inside the frame.
+    const rootPx = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+    const stampPx = (0.58 * rootPx).toFixed(2);
     const label = `${scene.date} · ${scene.hour} · ${scene.latitude_label}`;
-    g.font = '500 9.28px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
-    g.fillStyle = ink(0.68);
+    g.font = `600 ${stampPx}px ${MONO_FAMILY}`;
+    g.fillStyle = ink(0.76);
     g.textBaseline = 'bottom';
     g.textAlign = 'left';
-    g.fillText(label.toUpperCase(), x + 12, y + h - 10);
+    g.fillText(label.toUpperCase(), x + 10, y + h - 9);
   }
 }
 
