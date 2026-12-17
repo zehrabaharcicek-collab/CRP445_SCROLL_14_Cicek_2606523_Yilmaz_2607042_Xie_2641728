@@ -21,3 +21,13 @@ Asked for: Case 14 story.json with six exact beats, anchor + derived claims, cou
 Result:   `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> 10/12 PASS (6 beats, 6 claims carrying sources; only Check 3 commit count and Check 4 prompt entry count remain until later phases)
 Changed:  fixed starter bug where `repo_setup.py` had placed `envelope.canopy_m` on `b2` (The sun) instead of `b3` (The number) and replaced placeholder scene kinds with Case 14 solar section geometry objects
 Time:     12 min
+
+## 2026-12-17  P02 stage
+
+Prompt:   prompts/P02_stage.md
+Door:     App (Antigravity)
+Driver:   Sudenur Yılmaz (reviewed by Wanqing Xie)
+Asked for: Case 14 true-scale metric street section, sun path arc, date/hour/latitude frame stamp, and single deterministic shadow polygon function driven strictly by story.json
+Result:   all six scenes rendered cleanly in headless Chrome (`1440x900`); P02 live-hour gate passed (changing `hour` from `12:00` to `15:00` moved only the shadow polygon across the 24.0 m street and updated the frame stamp while the section stayed fixed); `node tools/vectors.mjs` -> `All vectors pass.`; `node tools/probe.mjs .` -> 11/12 PASS (Check 4 now PASS with 3 dated prompt entries; only Check 3 commit count 3/5 remains)
+Changed:  fixed starter `overflow-x: hidden` sticky issue (`overflow-x: clip` + fixed stage), moved b4 `.trade-note` into a two-column flex footer caption so it never overlaps the bottom-left `21 JUNE · 12:00 · 39.9 N` frame stamp, added architectural hatch to the shadow polygon, and stripped every story-number fallback literal from `src/app.js`
+Time:     28 min

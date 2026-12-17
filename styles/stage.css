@@ -13,8 +13,8 @@
   --stage: #0C0A08;
   --stage-deep: #060504;
   --rule: #2A2622;
-  --accent: #D8A24A;
-  --accent-soft: #8A6B33;
+  --accent: #5EBA8A;
+  --accent-soft: #3D7D5C;
   --alert: #C8563C;
 
   --ease: cubic-bezier(.22, .61, .36, 1);
@@ -39,7 +39,7 @@ body {
   color: var(--ink);
   background: var(--stage-deep);
   font: var(--step)/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-kerning: normal;
   font-variant-numeric: tabular-nums;
 }
@@ -61,8 +61,8 @@ body {
 
 /* ── the stage ───────────────────────────────────────────────────────────── */
 .stage {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  inset: 0;
   height: 100svh;
   min-height: 36rem;
   overflow: clip;
@@ -151,9 +151,18 @@ body {
   position: absolute;
   z-index: 2;
   left: clamp(1.1rem, 3.4vw, 3.4rem);
-  bottom: clamp(4.2rem, 8vw, 6rem);
-  width: min(46rem, calc(100% - 2.2rem));
+  right: clamp(1.1rem, 3.4vw, 3.4rem);
+  bottom: clamp(3.6rem, 6.2vw, 4.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem 2rem;
   pointer-events: none;
+}
+.caption-main {
+  flex: 1 1 20rem;
+  max-width: 44rem;
 }
 
 .lede {
@@ -171,7 +180,27 @@ body {
   font-size: var(--mono);
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-dim);
+}
+
+.trade-note {
+  flex: 1 1 22rem;
+  margin: 0;
+  padding: .55rem .8rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(12, 10, 8, 0.84);
+  max-width: 56ch;
+}
+.trade-objection,
+.trade-answer {
+  margin: 0;
+  font-size: .78rem;
+  line-height: 1.38;
+  color: var(--ink-dim);
+}
+.trade-answer {
+  margin-top: .28rem;
+  color: var(--ink);
 }
 
 /* ── footer ──────────────────────────────────────────────────────────────── */
@@ -271,6 +300,26 @@ body {
 .text-route ol { margin: 2.2rem 0; padding-left: 1.1rem; display: grid; gap: 1.15rem; }
 .text-route li { color: var(--ink-dim); max-width: 58ch; }
 .text-route li b { display: block; color: var(--ink); font-weight: 600; letter-spacing: .01em; }
+.text-beat-claims { color: var(--accent); }
+.text-counter {
+  margin: 1.8rem 0;
+  padding: 1rem 1.2rem;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 255, 255, 0.03);
+}
+.text-counter h3 {
+  margin: 0 0 .5rem;
+  font-size: var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.text-counter p {
+  margin: .4rem 0 0;
+  color: var(--ink-dim);
+  max-width: 62ch;
+}
+.text-counter p:last-child { color: var(--ink); }
 .claims { margin: 2rem 0; display: grid; gap: .55rem; }
 .claims div {
   display: grid;

@@ -8,7 +8,7 @@
 
 - [x] **P00 setup** — `SETUP_PROMPT.md` authored, 8-question interview answered, scaffold approved (2026-12-17)
 - [x] **P01 spine** — `story.json` with six beats, anchor + derived claims, and solar scene parameters; no pixels (2026-12-17)
-- [ ] **P02 stage** — one pinned stage, one scroll driver, six true-scale section/sun/shadow scenes
+- [x] **P02 stage** — one pinned stage, one scroll driver, six true-scale section/sun/shadow scenes (2026-12-17)
 - [ ] **P03 data** — every numeral bound to a claim through `formatClaim()`; audit empty and tested by breaking
 - [ ] **P04 type** — single fluid type scale (320–2560 px), measure 55–75 ch, one accent colour, 0.58 rem mono date/hour inside frame
 - [ ] **P05 motion** — motion table, 600 ms budget, zero number tweening, `prefers-reduced-motion` `#story-text` route
@@ -25,7 +25,7 @@
 |---|---|---|
 | P00 | scaffold + `node tools/vectors.mjs` | PASS (2026-12-17) |
 | P01 | `node tools/vectors.mjs` + `story.json` schema & scene solar data | PASS (2026-12-17) |
-| P02 | deterministic 6-beat section/sun/shadow stage; changing hour moves shadow only | NOT_RUN |
+| P02 | deterministic 6-beat section/sun/shadow stage; changing hour moves shadow only | PASS (2026-12-17) |
 | P03 | claims audit empty + fails cleanly when broken + boundary test | NOT_RUN |
 | P04 | legible at 320, 375, 768, 1440, 2560 px without a second layout | NOT_RUN |
 | P05 | `prefers-reduced-motion` renders full argument; no number tweens | NOT_RUN |
@@ -38,7 +38,7 @@
 
 ## Next action
 
-`P02`: implement the pinned stage and Case 14's six true-scale section/sun/shadow scenes in `index.html`, `src/app.js`, and `styles/stage.css`, reading every solar parameter from `story.json` and stamping `date`, `hour`, and `latitude` inside the frame.
+`P03`: audit every printed numeral across stage and text route so 100% flow through `formatClaim()`, add `tests/boundary.mjs` covering our progress/trigonometry/malformed-input boundary cases, and deliberately break `story.json` to prove the audit catches it.
 
 ## Risks, in the order they will bite
 
