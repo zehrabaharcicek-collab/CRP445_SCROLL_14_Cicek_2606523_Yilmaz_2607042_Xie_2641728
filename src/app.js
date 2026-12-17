@@ -41,6 +41,7 @@ const dom = {
   textSources: document.getElementById('text-sources'),
   caseNo: document.getElementById('case-no'),
   textBack: document.getElementById('text-back'),
+  skipLink: document.querySelector('.skip'),
 };
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -89,8 +90,14 @@ async function boot() {
   buildTextRoute(story);
   buildRail(story);
 
-  dom.toggle.addEventListener('click', () => setTextMode(!state.textMode));
-  dom.textBack.addEventListener('click', () => setTextMode(false));
+  dom.toggle.addEventListener('click', () => setTextMode(!state.textMode, { focus: true }));
+  dom.textBack.addEventListener('click', () => setTextMode(false, { focus: true }));
+  if (dom.skipLink) {
+    dom.skipLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      setTextMode(true, { focus: true });
+    });
+  }
 
   if (reduced.matches) {
     setTextMode(true, { scroll: false });
@@ -822,13 +829,17 @@ function setTextMode(on, opts = {}) {
   dom.stage.style.display = on ? 'none' : '';
   const spacer = document.querySelector('.spacer');
   if (spacer) spacer.style.display = on ? 'none' : '';
-  if (on && opts.scroll !== false) {
-    dom.textRoute.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
-  } else if (!on) {
+  if (on) {
+    if (opts.scroll !== false) {
+      dom.textRoute.scrollIntoView({ behavior: reduced.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+    if (opts.focus) dom.textRoute.focus({ preventScroll: true });
+  } else {
     window.scrollTo({ top: 0, behavior: 'auto' });
     state.dirty = true;
     onScroll();
     draw();
+    if (opts.focus) dom.toggle.focus({ preventScroll: true });
   }
 }
 

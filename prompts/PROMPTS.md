@@ -91,3 +91,13 @@ Asked for: offline first-load byte budget (< 6 MB), 4x CPU throttled scroll benc
 Result:   total first load `61.6 kB` (`1.03 %` of 6 MB budget); `4x CPU` throttled Chrome CDP scroll across 120 steps measured `7.25 ms` mean frame time (`p95: 11.1 ms`, JS work `0.92 ms/frame`) and **`0` long tasks over 100 ms**; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
 Changed:  disabled starter `.grain` SVG `<feTurbulence>` full-viewport filter, cached `state.travel` and `state.rootPx` once in `resize()` instead of per-frame layout/style queries, and restricted `paintText()` DOM writes to beat transitions only
 Time:     17 min
+
+## 2026-12-17  P09 accessibility
+
+Prompt:   prompts/P09_accessibility.md
+Door:     CLI (Terminal)
+Driver:   Wanqing Xie (audited independently by Zehra Bahar Çiçek)
+Asked for: keyboard-only Tab/Enter/Escape pass, visible focus rings, contrast audit >= 4.5:1 / 3:1, `#story-text` completeness verification, and completed `docs/AUDIT.md`
+Result:   real CDP keyboard test confirmed `Tab -> .skip -> Enter -> #story-text (visible & focused, 6 beats, 6 claims) -> Tab -> #text-back -> Escape -> #text-toggle`; `missingClaims: []`; `375 px` text route `overflow: false`; all WCAG contrast pairs `>= 5.93:1`; `node tools/probe.mjs .` -> **12/12 PASS (exit code 0)**
+Changed:  fixed real skip-link bug where activating `.skip` left `#story-text` hidden; added click handler on `.skip`, `tabindex="-1"` on `#story-text`, focus ring on `.text-route:focus`, and focus return to `#text-toggle` on exit
+Time:     16 min

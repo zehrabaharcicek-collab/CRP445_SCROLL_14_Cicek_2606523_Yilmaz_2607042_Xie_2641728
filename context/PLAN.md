@@ -15,7 +15,7 @@
 - [x] **P06 craft** — composition, rhythm, 375 px & 1440 px, six required captures in `docs/screenshots/` (2026-12-17)
 - [x] **P07 claim check** — three independent hand calculations (Bahar, Sude, Wanqing) + reverse check in `docs/HANDCHECK.md` (2026-12-17)
 - [x] **P08 performance** — first load under 6 MB, 4x CPU throttle, no long task over 100 ms, frame < 16 ms (2026-12-17)
-- [ ] **P09 accessibility** — keyboard-only Tab pass, visible focus ring, contrast >= 4.5:1 / 3:1, `docs/AUDIT.md`
+- [x] **P09 accessibility** — keyboard-only Tab pass, visible focus ring, contrast >= 4.5:1 / 3:1, `docs/AUDIT.md` (2026-12-17)
 - [ ] **P10 harden** — five deliberate failures in `docs/RECOVERY.md` + fresh cold-start drill via `context/ANTI_AMNESIA.md`
 - [ ] **P11 package** — clean clone 12/12 `probe.mjs`, frozen captures, 4-minute defence and live-edit rehearsal
 
@@ -32,13 +32,13 @@
 | P06 | 6 captures exist in `docs/screenshots/` and hold at 1440 & 375 px | PASS (2026-12-17) |
 | P07 | `docs/HANDCHECK.md` matches `story.json` (forward + reverse check) | PASS (2026-12-17) |
 | P08 | first load < 6 MB, no long task > 100 ms (`docs/evidence/P08_performance.md`) | PASS (2026-12-17) |
-| P09 | keyboard + reduced motion + contrast audit (`docs/AUDIT.md`) | NOT_RUN |
+| P09 | keyboard + reduced motion + contrast audit (`docs/AUDIT.md`) | PASS (2026-12-17) |
 | P10 | 5 deliberate faults + cold-start drill (`docs/RECOVERY.md`) | NOT_RUN |
 | P11 | clean clone `node tools/probe.mjs .` exit code 0 + live edit defended | NOT_RUN |
 
 ## Next action
 
-`P09`: run the keyboard-only Tab pass (skip link, toggle, back button, `Escape` return, zero focus traps), verify contrast ratios and `#story-text` completeness under reduced motion, and complete `docs/AUDIT.md` with an independent auditor (Bahar auditing Wanqing's P09 pass).
+`P10`: execute all five deliberate failures on Case 14 (delete claim source, set last beat end to `0.98`, temporarily move `story.json`, verify reduced-motion route, rename claim key in `story.json` only), record actual observed outputs and permanent guards in `docs/RECOVERY.md`, restore cleanly, and run the 5-minute cold-start drill against `context/ANTI_AMNESIA.md`.
 
 ## Risks, in the order they will bite
 
